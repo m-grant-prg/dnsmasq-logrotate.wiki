@@ -8,4 +8,4 @@ Packages for distributions other than Debian, Raspbian and Ubuntu can only be fo
 * Select the distribution of interest.
 * Select 'Add repository and install manually'
 * Follow the instructions given for your chosen distribution.
-* As root or using sudo run 'sudo dnsmasq-postrotate.sh --setup' without the quotes.
+* As root or using sudo run 'dnsmasq-postrotate.sh --setup' without the quotes.
