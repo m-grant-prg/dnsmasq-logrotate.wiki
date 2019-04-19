@@ -1,99 +1,44 @@
 # DNSMASQ Log Rotation Project
-
---------
-Contents
-========
-
-1 ... Project Description
-
-2 ... AutoTools (configure and make) Installation
-
-3 ... Ubuntu Installation
-
-4 ... Debian and Raspbian Installation
-
-
-
--------------------------
-1 ... Project Description
-=========================
-
-This AutoTools project utilises the logrotate facillity to provide log rotation
+Please navigate the wiki via the Page List to the right.
+## Project Description
+This AutoTools project utilises the logrotate facility to provide log rotation
 for dnsmasq.
 
 It places a logrotate control file in sysconfdir/logrotate.d and a post-rotate
 script file in sbindir.
 
 
--------------------------------------------------
-2 ... AutoTools (configure and make) Installation
-=================================================
+Overview
+--------
+The dnsmasq-postrotate.sh script has two functions; a setup function and a post-rotate function.
 
-a) ... Download either the source or distribution tarball (the .tar.gz file)
-	from:-
-* 	https://github.com/m-grant-prg/dnsmasq-logrotate/releases
+Running dnsmasq-postrotate.sh with the --setup option interrogates the dnsmasq configuration and command line to locate the log file and write this location in the logrotate control file. This is run during the package installation and should be run after configuration changes to dnsmasq.
 
-b) ... Extract the tarball preserving the directory structure.
+In normal day-to-day operation after logrotate has rotated the log file dnsmasq-postrotate.sh is run with the --post-rotate option whereby SIGUSR1 and SIGUSR2 are sent to dnsmasq to ask it to dump stats to the log file and to close and reopen it's log file.
 
-c) ... cd to the directory created.
+During setup the script must determine the log file location and during post-rotate the script must determine the dnsmasq pid file. The two file locations can be specified to dnsmasq with the log-facility and pid-file options. These can be provided via a configuration file or on the command line. Configuration files can be nested via the conf-file and / or conf-dir options. The logic for finding these directives is as follows:-
 
-d) ... If you downloaded the source tarball type 'autoreconf -if'
+	a)	Configuration files are processed sequentially and in the
+		order they are found.
 
-e) ... Type './configure'
+	b)	The first instance of each directive found is used, in
+		fact processing of configuration files terminates
+		immediately if both directives are found.
 
-f) ... As root or sudo, type 'make install clean'
+	c)	The first configuration file is either the default,
+		sysconfdir/dnsmasq.conf, or if the commmand line contains
+		the option -C then the filename specified there is used.
 
-g) ... Edit the first line of sysconfdir/logrotate.d/dnsmasq to reflect the
-location of your dnsmasq log file, ('log-facility=' line in
-sysconfdir/dnsmasq.conf).
+	d)	Any configuration files specified by conf-file, or found
+		in a conf-dir directory are appended to the list of
+		configuration files to process in the order in which they
+		are found.
 
-(Quote marks are for textual clarity only).
+	e)	If not found in any configuration file then any command
+		line specification of these options is used in place of
+		the missing directive. (Configuration file value
+		overriding command line option is behaviour specified in
+		the dnsmasq man page).
 
-To uninstall the package:
-
-1 ... cd to the directory created in the above install process.
-
-2 ... As root or sudo, type 'make uninstall clean'
-
-
--------------------------
-3 ... Ubuntu Installation
-=========================
-This script is available as an Ubuntu package hosted in a Personal Package
-Archive (PPA). If you add this PPA to your software sources then you can easily
-install, update and remove the package.
-
-To view the details of this PPA please follow the link below:-
-* 	https://code.launchpad.net/~m-grant-prg/+archive/ubuntu/utils
-
-
-To add this PPA to your system please type the following:-
-* 	sudo apt-get install software-properties-common
-* 	sudo add-apt-repository ppa:m-grant-prg/utils
-*  	sudo apt-get update
-
-To install this script on your system for use please type the following:-
-*  	sudo apt-get update
-*  	sudo apt-get install dnsmasq-logrotate
-
-To uninstall this package at any time please type:-
-* 	sudo apt-get remove dnsmasq-logrotate
-
-
---------------------------------------
-4 ... Debian and Raspbian Installation
-======================================
-Debian and Raspbian packages can be installed from a repository hosted at Bintray:-
-
-To add this repository to your system please type the following:-
-* 	sudo apt-get install software-properties-common apt-transport-https
-* 	sudo add-apt-repository 'deb https://dl.bintray.com/mgrantprg/utils stretch stable'
-*  	wget -qO - https://bintray.com/user/downloadSubjectPublicKey?username=mgrantprg | sudo apt-key add -
-*  	sudo apt-get update
-
-To install this script on your system for use please type the following:-
-*  	sudo apt-get update
-*  	sudo apt-get install dnsmasq-logrotate
-
-To uninstall this package at any time please type:-
-* 	sudo apt-get remove dnsmasq-logrotate
+	f)	If no pid file is found then as a last resort the pid of
+		the running dnsmasq instance is determined and used.
