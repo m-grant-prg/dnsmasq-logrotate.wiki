@@ -13,7 +13,8 @@ Bintray will contain packages for the latest stable version of Debian and Raspbi
 # To setup the Bintray repository
 To add this repository to your system please type the following:-
 * sudo apt-get install software-properties-common apt-transport-https
-* sudo add-apt-repository 'deb https://dl.bintray.com/mgrantprg/utils stretch stable'
+* For Debian:- sudo add-apt-repository 'deb https://dl.bintray.com/mgrantprg/debian-utils buster stable'
+* For Raspbian:- sudo add-apt-repository 'deb https://dl.bintray.com/mgrantprg/raspbian-utils buster stable'
 * wget -qO - https://bintray.com/user/downloadSubjectPublicKey?username=mgrantprg | sudo apt-key add -
 
 # To install this package
