@@ -42,3 +42,8 @@ During setup the script must determine the log file location and during post-rot
 
 	f)	If no pid file is found then as a last resort the pid of
 		the running dnsmasq instance is determined and used.
+
+Blog
+----
+Occasionally useful blogs about my projects and development and packaging environments can be found at:
+https://techmiscellany.tech.blog
