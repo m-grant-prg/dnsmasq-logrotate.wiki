@@ -46,4 +46,4 @@ During setup the script must determine the log file location and during post-rot
 Blog
 ----
 Occasionally useful blogs about my projects and development and packaging environments can be found at:
-https://techmiscellany.tech.blog
+https://swbitsnpieces.blogspot.com/
